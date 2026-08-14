@@ -40,3 +40,28 @@ then after running a windows process like notepad.exe the command is executed an
 
 <img width="1363" height="603" alt="image" src="https://github.com/user-attachments/assets/fde4b2a6-2471-4889-9373-df92dc971f05" />
 
+
+***
+
+## Splunk Detections
+these are some of the ESCU 6.1.0 findings that was related to there is such a high possibility that I missed some.
+
+1. [ESCU - Detect WMI Event Subscription Persistence - Rule](https://research.splunk.com/endpoint/01d9a0c2-cece-11eb-ab46-acde48001122/)
+
+<img width="1900" height="415" alt="image" src="https://github.com/user-attachments/assets/0e1d9ff0-86cb-4fe9-a0ae-5620472bdf92" />
+
+caught the attack using Sysmon EventCode 20 (a wmi event consumer is registered), no noise
+
+2. [ESCU - WMI Permanent Event Subscription - Sysmon - Rule](https://research.splunk.com/endpoint/ad05aae6-3b2a-4f73-af97-57bd26cee3b9/)
+
+<img width="1897" height="561" alt="image" src="https://github.com/user-attachments/assets/a8a65730-6bb5-44f7-91b5-4b21e738e6e6" />
+
+caught the attack using Sysmon EventCode 21 (The consumer is associated/bound to the filter), no noise
+
+3. [ ESCU - Windows MOF Event Triggered Execution via WMI – Rule ](https://research.splunk.com/endpoint/e59b5a73-32bf-4467-a585-452c36ae10c1/)
+
+<img width="1897" height="538" alt="image" src="https://github.com/user-attachments/assets/3b0aa257-ed8b-48d7-8c58-0e639f5c090d" />
+
+caught the attack using Process creation "mofcomp.exe spawned by cmd.exe or powershell.exe or process of mofcomp compiling from suspicious user writable locations.", no noise
+
+4. [ESCU - Process Execution via WMI - Rule](https://research.splunk.com/endpoint/24869767-8579-485d-9a4f-d9ddfd8f0cac/)
