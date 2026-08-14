@@ -32,13 +32,13 @@ _for this attack you need Admin privileges. _
 
 then I started cmd as admin and compiled the file using mofcomp.exe
 
-<img width="1460" height="181" alt="1" src="https://github.com/user-attachments/assets/27f43df3-b55a-4697-b871-830d8f9b511d" />
+<img width="1460" alt="1" src="https://github.com/user-attachments/assets/27f43df3-b55a-4697-b871-830d8f9b511d" />
 
 then after running a windows process like notepad.exe the command is executed and creates the file.
 
-<img width="299" height="54" alt="image" src="https://github.com/user-attachments/assets/ba82b2e9-e3ce-4071-9b62-6f72708286d2" />
+<img width="299" alt="image" src="https://github.com/user-attachments/assets/ba82b2e9-e3ce-4071-9b62-6f72708286d2" />
 
-<img width="1363" height="603" alt="image" src="https://github.com/user-attachments/assets/fde4b2a6-2471-4889-9373-df92dc971f05" />
+<img width="1363" alt="image" src="https://github.com/user-attachments/assets/fde4b2a6-2471-4889-9373-df92dc971f05" />
 
 
 ***
