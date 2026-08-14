@@ -65,3 +65,17 @@ caught the attack using Sysmon EventCode 21 (The consumer is associated/bound to
 caught the attack using Process creation "mofcomp.exe spawned by cmd.exe or powershell.exe or process of mofcomp compiling from suspicious user writable locations.", no noise
 
 4. [ESCU - Process Execution via WMI - Rule](https://research.splunk.com/endpoint/24869767-8579-485d-9a4f-d9ddfd8f0cac/)
+
+<img width="1902" height="940" alt="image" src="https://github.com/user-attachments/assets/b5aacc16-0b94-4a2d-bae7-c7d1c15b0d6a" />
+
+caught the attack using Process creation "execution of a process by WmiPrvSE.exe", low noise but as you can see it creates a log each time the event happens so if you don't have throttling on it might fill up your mission control.
+
+_now these ones use a regex that does not match with XML data it matches with plain text (input.conf => renderxml=0), also they were very noisy when they matched and the Splunk site itself is not happy about it which you can see in the detection setting part, so keep that in mind._
+
+5. [ESCU - WMI Permanent Event Subscription - Rule](https://research.splunk.com/endpoint/71bfdb13-f200-4c6c-b2c9-a2e07adf437d/)
+
+ bassically matches with every wmi event of 5861 with the word binding in it which is a given, can be affective in lab environment not in the real world.
+
+6. [ESCU - WMI Temporary Event Subscription - Rule](https://research.splunk.com/endpoint/38cbd42c-1098-41bb-99cf-9d6d2b296d83/)
+
+bassically matches with every wmi event of 5860 with the word Temporary in it which is a given, can be affective in lab environment not in the real world.
