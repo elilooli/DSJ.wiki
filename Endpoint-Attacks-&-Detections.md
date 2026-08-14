@@ -42,6 +42,11 @@ then after running a windows process like notepad.exe the command is executed an
 
 
 ***
+## DSJ Detections
+some custom findings the actual searches are in the app
+
+
+***
 
 ## Splunk Detections
 these are some of the ESCU 6.1.0 findings that was related to there is such a high possibility that I missed some.
