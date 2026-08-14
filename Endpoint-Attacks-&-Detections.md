@@ -54,19 +54,19 @@ caught the attack using Sysmon EventCode 20 (a wmi event consumer is registered)
 
 2. [ESCU - WMI Permanent Event Subscription - Sysmon - Rule](https://research.splunk.com/endpoint/ad05aae6-3b2a-4f73-af97-57bd26cee3b9/)
 
-<img width="1897" height="561" alt="image" src="https://github.com/user-attachments/assets/a8a65730-6bb5-44f7-91b5-4b21e738e6e6" />
+<img width="1897" alt="image" src="https://github.com/user-attachments/assets/a8a65730-6bb5-44f7-91b5-4b21e738e6e6" />
 
 caught the attack using Sysmon EventCode 21 (The consumer is associated/bound to the filter), no noise
 
 3. [ ESCU - Windows MOF Event Triggered Execution via WMI – Rule ](https://research.splunk.com/endpoint/e59b5a73-32bf-4467-a585-452c36ae10c1/)
 
-<img width="1897" height="538" alt="image" src="https://github.com/user-attachments/assets/3b0aa257-ed8b-48d7-8c58-0e639f5c090d" />
+<img width="1897" alt="image" src="https://github.com/user-attachments/assets/3b0aa257-ed8b-48d7-8c58-0e639f5c090d" />
 
 caught the attack using Process creation "mofcomp.exe spawned by cmd.exe or powershell.exe or process of mofcomp compiling from suspicious user writable locations.", no noise
 
 4. [ESCU - Process Execution via WMI - Rule](https://research.splunk.com/endpoint/24869767-8579-485d-9a4f-d9ddfd8f0cac/)
 
-<img width="1902" height="940" alt="image" src="https://github.com/user-attachments/assets/b5aacc16-0b94-4a2d-bae7-c7d1c15b0d6a" />
+<img width="1902" alt="image" src="https://github.com/user-attachments/assets/b5aacc16-0b94-4a2d-bae7-c7d1c15b0d6a" />
 
 caught the attack using Process creation "execution of a process by WmiPrvSE.exe", low noise but as you can see it creates a log each time the event happens so if you don't have throttling on it might fill up your mission control.
 
