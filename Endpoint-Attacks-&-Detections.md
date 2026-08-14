@@ -48,7 +48,7 @@ these are some of the ESCU 6.1.0 findings that was related to there is such a hi
 
 1. [ESCU - Detect WMI Event Subscription Persistence - Rule](https://research.splunk.com/endpoint/01d9a0c2-cece-11eb-ab46-acde48001122/)
 
-<img width="1903" height="531" alt="2" src="https://github.com/user-attachments/assets/76af3ed9-a703-43c6-aedd-b6b42a364db6" />
+<img width="1903" alt="2" src="https://github.com/user-attachments/assets/76af3ed9-a703-43c6-aedd-b6b42a364db6" />
 
 caught the attack using Sysmon EventCode 20 (a wmi event consumer is registered), no noise
 
