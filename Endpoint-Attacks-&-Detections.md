@@ -43,7 +43,30 @@ then after running a windows process like notepad.exe the command is executed an
 
 ***
 ## DSJ Detections
-some custom findings the actual searches are in the app
+some custom findings the actual searches are in the app local/savedsearches.conf
+
+1. Suspicious WMI Event Content
+
+<img width="1895" alt="image" src="https://github.com/user-attachments/assets/6217a513-a19d-4e53-a155-b4e88ef02992" />
+
+usage of shells/suspicious classes/objects in the wmi event
+
+2. spicious WMI Namespace
+
+<img width="1906" alt="image" src="https://github.com/user-attachments/assets/a4dfbc89-16f0-40e5-8bc0-d74a63501e19" />
+
+root\subscription is mostly used for permanent WMI event subscriptions, root\cimv2 used in most tutorials\tests
+
+3. Suspicious MOF Compilation via mofcomp.exe
+
+<img width="1897" alt="image" src="https://github.com/user-attachments/assets/4bb588df-2db6-4ee8-8e11-645b7d22f875" />
+
+granted this is like Windows MOF Event Triggered Execution via WMI but this covers much more and still no noise
+
+4. Unusual Process with MOF File Activity
+my file system logging and datamodels are not in perfect conditions right now but this is the log that would be matched
+
+<img width="1598" alt="image" src="https://github.com/user-attachments/assets/250c57cc-fe37-4440-a2e0-3841c8b3919a" />
 
 
 ***
