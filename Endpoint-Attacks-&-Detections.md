@@ -70,7 +70,7 @@ my file system logging and datamodels are not in perfect conditions right now bu
 
 5. *bonus WMI SCM Consumer Masquerading
 
-`index=windows `wmi` EventCode=5861 
+`index=windows 'wmi' EventCode=5861 
 | xmlkv 
 | fillnull value="-" 
 | stats min(_time) as firstTime max(_time) as lastTime count by host CONSUMER Namespace ESS PossibleCause 
