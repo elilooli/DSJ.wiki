@@ -68,6 +68,13 @@ my file system logging and datamodels are not in perfect conditions right now bu
 
 <img width="1598" alt="image" src="https://github.com/user-attachments/assets/250c57cc-fe37-4440-a2e0-3841c8b3919a" />
 
+5. *bonus WMI SCM Consumer Masquerading
+
+`index=windows `wmi` EventCode=5861 
+| xmlkv 
+| fillnull value="-" 
+| stats min(_time) as firstTime max(_time) as lastTime count by host CONSUMER Namespace ESS PossibleCause 
+| search (CONSUMER = "NTEventLogEventConsumer=\"SCM Event Log Consumer\"" OR ESS = "SCM Event Log Filter" OR PossibleCause = "*Name = \"SCM Event Log Consumer\"*") NOT (PossibleCause = "*instance of NTEventLogEventConsumer*" , PossibleCause = "*instance of NTEventLogEventConsumer*") `
 
 ***
 
