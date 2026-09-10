@@ -114,3 +114,11 @@ _now these ones use a regex that does not match with XML data it matches with pl
 6. [ESCU - WMI Temporary Event Subscription - Rule](https://research.splunk.com/endpoint/38cbd42c-1098-41bb-99cf-9d6d2b296d83/)
 
 bassically matches with every wmi event of 5860 with the word Temporary in it which is a given, can be affective in lab environment not in the real world.
+
+
+# COM abuse
+this will be three section each section with different attacks and detections (1.Persistence — COM Hijacking T1546.015, 2.Execution — LOLBin T1218.010, 3.DCOM abuse). some may have overlapping detections.
+but they most need the same log sources to detect registry changes and process creation logs(either from windows or sysmon preferably in datamodel Registry and Process
+)
+
+## COM scriptlet The Attack Simulation 
