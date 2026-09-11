@@ -64,6 +64,7 @@ root\subscription is mostly used for permanent WMI event subscriptions, root\cim
 granted this is like Windows MOF Event Triggered Execution via WMI but this covers much more and still no noise
 
 4. Unusual Process with MOF File Activity
+
 my file system logging and datamodels are not in perfect conditions right now but this is the log that would be matched
 
 <img width="1598" alt="image" src="https://github.com/user-attachments/assets/250c57cc-fe37-4440-a2e0-3841c8b3919a" />
