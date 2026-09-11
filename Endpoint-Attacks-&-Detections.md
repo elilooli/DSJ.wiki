@@ -116,6 +116,7 @@ _now these ones use a regex that does not match with XML data it matches with pl
 bassically matches with every wmi event of 5860 with the word Temporary in it which is a given, can be affective in lab environment not in the real world.
 
 
+
 # COM abuse
 this will be three section each section with different attacks and detections (1.Persistence — COM Hijacking T1546.015, 2.Execution — LOLBin T1218.010, 3.DCOM abuse). some may have overlapping detections.
 but they most need the same log sources to detect registry changes and process creation logs(either from windows or sysmon preferably in datamodel Registry and Process
@@ -142,6 +143,7 @@ then you need to trigger it in a real world example it would be something more s
  ***
 
 ## Splunk Detections
+these are some of the ESCU 6.6.0 findings that was related to this attack specifically(I did not use the ones that have been removed).
 
 1. [ESCU - Detect Regsvr32 Application Control Bypass - Rule](https://research.splunk.com/endpoint/070e9b80-6252-11eb-ae93-0242ac130002/)
 
