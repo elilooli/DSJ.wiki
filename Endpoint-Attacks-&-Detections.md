@@ -158,7 +158,7 @@ these are some of the ESCU 6.6.0 findings that was related to this attack specif
 
 <img alt="image" src="https://github.com/user-attachments/assets/b7f945a8-d87f-4c24-be1d-479ca362f5bd" />
 
-**!! this rule did not match on it's own because it looked for "\InProcServer32\" while the registry that we added the subkey ended with "\InProcServer32"**
+**!! this rule did not match on it's own because it looked for "\InProcServer32\\" while the registry that we added the subkey ended with "\InProcServer32"**
 
 bonus. [ESCU - Regsvr32 Silent and Install Param Dll Loading - Rule](https://research.splunk.com/endpoint/f421c250-24e7-11ec-bc43-acde48001122/)
 
