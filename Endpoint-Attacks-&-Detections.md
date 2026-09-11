@@ -140,6 +140,7 @@ then you need to trigger it in a real world example it would be something more s
 <img alt="image" src="https://github.com/user-attachments/assets/b986b0fa-b709-42a0-a06e-d06e0973b398" />
 <img alt="image" src="https://github.com/user-attachments/assets/cd762226-a031-4aaa-ab46-c0ac77d03d4a" />
 
+
  ***
 
 ## Splunk Detections
@@ -153,8 +154,22 @@ these are some of the ESCU 6.6.0 findings that was related to this attack specif
 
 <img alt="image" src="https://github.com/user-attachments/assets/2e88933a-e809-4823-b79b-d48c03d8e89a" />
 
+3.[ESCU - Windows New InProcServer32 Added - Rule](https://research.splunk.com/endpoint/0fa86e31-0f73-4ec7-9ca3-dc88e117f1db/)
+
+<img alt="image" src="https://github.com/user-attachments/assets/b7f945a8-d87f-4c24-be1d-479ca362f5bd" />
+
+**!! this rule did not match on it's own because it looked for "\InProcServer32\" while the registry that we added the subkey ended with "\InProcServer32"**
+
 bonus. [ESCU - Regsvr32 Silent and Install Param Dll Loading - Rule](https://research.splunk.com/endpoint/f421c250-24e7-11ec-bc43-acde48001122/)
 
 <img alt="image" src="https://github.com/user-attachments/assets/b371ee24-4e11-4cee-b4cc-c76b1d29d099" />
 
 this command was not part of the necessary operation it was kind of a sanity check but still it did catch it. 
+
+***
+
+## DSJ Detections
+
+also to evade the ESCU rules I did one version where I used a .reg file instead of the command lines.
+<img alt="image" src="https://github.com/user-attachments/assets/a8702801-9278-4c38-8560-28f34b0093b0" />
+the scriptlet was the same and I just r-clicked it and merged it, no commandlines involved that used inprocserver32 or scrobj.
