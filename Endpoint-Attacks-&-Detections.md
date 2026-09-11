@@ -79,7 +79,7 @@ my file system logging and datamodels are not in perfect conditions right now bu
 ***
 
 ## Splunk Detections
-these are some of the ESCU 6.1.0 findings that was related to there is such a high possibility that I missed some.
+these are some of the ESCU 6.1.0 findings that was related to this attack specifically.
 
 1. [ESCU - Detect WMI Event Subscription Persistence - Rule](https://research.splunk.com/endpoint/01d9a0c2-cece-11eb-ab46-acde48001122/)
 
@@ -122,3 +122,21 @@ but they most need the same log sources to detect registry changes and process c
 )
 
 ## COM scriptlet The Attack Simulation 
+for this simulation I used sciptlet file to create a COM component.you can execute anything you want in it I just used it to create a file with a timestamp in it.
+ 
+<img alt="image" src="https://github.com/user-attachments/assets/f6297c9d-bde5-4327-9ec4-55d2bab9cf56" />
+
+then we register InprocServer32 (in HKCU\Software\Classes\CLSID\) a GUID pointing to scrobj.dll
+
+<img alt="image" src="https://github.com/user-attachments/assets/e7232eeb-50d1-463e-8d8f-eb99057ad51d" />
+
+then we register ScriptletURL as a subkey with a full path to our scriptlet file (it's worth noting that if the .sct file is deleted or moved this COM will become orphaned and will no longer work)
+
+<img alt="image" src="https://github.com/user-attachments/assets/4833030b-f515-480f-94c0-24f624a6c864" />
+
+then you need to trigger it in a real world example it would be something more sophisticated like a scheduled task but I did it manual.
+
+<img alt="image" src="https://github.com/user-attachments/assets/b986b0fa-b709-42a0-a06e-d06e0973b398" />
+<img alt="image" src="https://github.com/user-attachments/assets/cd762226-a031-4aaa-ab46-c0ac77d03d4a" />
+
+ 
