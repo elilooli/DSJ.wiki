@@ -171,5 +171,11 @@ this command was not part of the necessary operation it was kind of a sanity che
 ## DSJ Detections
 
 also to evade the ESCU rules I did one version where I used a .reg file instead of the command lines.
+
 <img alt="image" src="https://github.com/user-attachments/assets/a8702801-9278-4c38-8560-28f34b0093b0" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/5dfc1c03-b57d-46a8-a689-2c92994e0628" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/fe7abbc9-9f05-4908-acf8-ba563c454589" />
+
 the scriptlet was the same and I just r-clicked it and merged it, no commandlines involved that used inprocserver32 or scrobj.
