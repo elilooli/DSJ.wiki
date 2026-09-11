@@ -134,9 +134,25 @@ then we register ScriptletURL as a subkey with a full path to our scriptlet file
 
 <img alt="image" src="https://github.com/user-attachments/assets/4833030b-f515-480f-94c0-24f624a6c864" />
 
-then you need to trigger it in a real world example it would be something more sophisticated like a scheduled task but I did it manual.
+then you need to trigger it in a real world example it would be something more sophisticated like a scheduled task but I did it manually.
 
 <img alt="image" src="https://github.com/user-attachments/assets/b986b0fa-b709-42a0-a06e-d06e0973b398" />
 <img alt="image" src="https://github.com/user-attachments/assets/cd762226-a031-4aaa-ab46-c0ac77d03d4a" />
 
- 
+ ***
+
+## Splunk Detections
+
+1. [ESCU - Detect Regsvr32 Application Control Bypass - Rule](https://research.splunk.com/endpoint/070e9b80-6252-11eb-ae93-0242ac130002/)
+
+<img alt="image" src="https://github.com/user-attachments/assets/986ab617-c62b-4bfa-9c93-3916bea53f04" />
+
+2. [ESCU - Windows COM Hijacking InprocServer32 Modification - Rule](https://research.splunk.com/endpoint/b7bd83c0-92b5-4fc7-b286-23eccfa2c561/)
+
+<img alt="image" src="https://github.com/user-attachments/assets/2e88933a-e809-4823-b79b-d48c03d8e89a" />
+
+bonus. [ESCU - Regsvr32 Silent and Install Param Dll Loading - Rule](https://research.splunk.com/endpoint/f421c250-24e7-11ec-bc43-acde48001122/)
+
+<img alt="image" src="https://github.com/user-attachments/assets/b371ee24-4e11-4cee-b4cc-c76b1d29d099" />
+
+this command was not part of the necessary operation it was kind of a sanity check but still it did catch it. 
