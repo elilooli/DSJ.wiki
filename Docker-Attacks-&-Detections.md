@@ -134,4 +134,4 @@ index=linux sourcetype=auditd type=EXECVE execve_command="*docker*" execve_comma
 | `security_content_ctime(firstTime)`
 | `security_content_ctime(lastTime)`
 ```
-<img height="428" alt="image" src="https://github.com/user-attachments/assets/b7a86be8-6325-449e-bdfd-79aff33e8335" />
+<img alt="image" src="https://github.com/user-attachments/assets/b7a86be8-6325-449e-bdfd-79aff33e8335" />
