@@ -1,6 +1,6 @@
-#SetUp
+# SetUp
 
-first I added these to my auditd rules specifically for docker I have not yet checked their worth and size and noise
+first I added these to my auditd rules specifically for docker I have not yet checked their worth and size and noise, that will happen in the next stages as I go through the detections and tune them.
 ``` -w /usr/bin/docker -p rwxa -k docker
 -w /var/lib/docker -p rwxa -k docker
 -w /etc/docker -p rwxa -k docker
