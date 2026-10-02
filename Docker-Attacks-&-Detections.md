@@ -125,4 +125,13 @@ all the capabilities:
 
 so now that we know how important and unsafe --privileged is we need to monitor it.
 
-1.
+1.Privileged Docker Container Creation via EXECVE
+
+```
+index=linux sourcetype=auditd type=EXECVE execve_command="*docker*" execve_command="*run*" execve_command="*--privileged*"
+| fillnull value="-" 
+| stats min(_time) as firstTime max(_time) as lastTime count by msg execve_command
+| `security_content_ctime(firstTime)`
+| `security_content_ctime(lastTime)`
+```
+<img height="428" alt="image" src="https://github.com/user-attachments/assets/b7a86be8-6325-449e-bdfd-79aff33e8335" />
