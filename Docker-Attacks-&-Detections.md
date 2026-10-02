@@ -1,5 +1,77 @@
 # SetUp
-it is important to note that the inputs have not been checked (their worth and size and noise), that will happen in the next stages as I go through the detections and tune them. I wanted to get every log possible and play with them in splunk so these may be noisy but in each detection I will mention what log source it came from and then you can choose to add it or not.
+it is important to note that the inputs have not been checked (their worth and size and noise), that will happen in the next stages as I go through the detections and tune them. I wanted to get every log possible and play with them in splunk so these may be noisy but in each detection I will mention what log source it came from and then you can choose to add it or not.(although some noisy ones are disabled right now.)
+### UF inputs.conf
+```
+[monitor:///var/log/auth.log]
+disabled = false
+index = linux
+sourcetype = linux_secure
+
+[monitor:///var/log/syslog]
+disabled = false
+index = linux
+sourcetype = syslog
+
+[monitor:///var/log/*.log]
+disabled = true
+index = linux
+sourcetype = linux_log
+
+[monitor:///var/log/audit/audit.log]
+disabled = false
+index = linux
+sourcetype = auditd
+
+
+[monitor:///etc/docker/daemon.json]
+disabled = false
+index = docker
+sourcetype = docker:daemon:config
+
+[monitor:///etc/docker]
+disabled = false
+index = docker
+sourcetype = docker:etc:config
+recursive = true
+blacklist = (daemon\.json|key\.json|\.key|\.pem|\.crt)$|/certs\.d/
+
+[monitor:///lib/systemd/system/docker.service]
+disabled = false
+index = docker
+sourcetype = docker:service:unit
+
+[monitor:///lib/systemd/system/docker.socket]
+disabled = false
+index = docker
+sourcetype = docker:socket:unit
+
+[monitor:///etc/default/docker]
+disabled = false
+index = docker
+sourcetype = docker:default:env
+
+[monitor:///etc/containerd/config.toml]
+disabled = false
+index = docker
+sourcetype = docker:containerd:config
+
+[monitor:///var/lib/docker/containers/*/config.v2.json]
+disabled = false
+index = docker
+sourcetype = docker:container:config
+
+[monitor:///var/lib/docker/containers/*/hostconfig.json]
+disabled = false
+index = docker
+sourcetype = docker:container:hostconfig
+
+[monitor:///var/lib/docker/containers/*/*-json.log]
+disabled = false
+index = docker
+sourcetype = docker:container:log
+```
+
+### Auditd
 first I added these to my auditd rules specifically for access to docker files.
 ``` -w /usr/bin/docker -p rwxa -k docker
 -w /var/lib/docker -p rwxa -k docker
