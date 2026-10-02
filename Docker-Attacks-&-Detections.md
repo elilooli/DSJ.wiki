@@ -1,6 +1,6 @@
 # SetUp
-
-first I added these to my auditd rules specifically for docker I have not yet checked their worth and size and noise, that will happen in the next stages as I go through the detections and tune them.
+it is important to note that the inputs have not been checked (their worth and size and noise), that will happen in the next stages as I go through the detections and tune them. I wanted to get every log possible and play with them in splunk so these may be noisy but in each detection I will mention what log source it came from and then you can choose to add it or not.
+first I added these to my auditd rules specifically for access to docker files.
 ``` -w /usr/bin/docker -p rwxa -k docker
 -w /var/lib/docker -p rwxa -k docker
 -w /etc/docker -p rwxa -k docker
