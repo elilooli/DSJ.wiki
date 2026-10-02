@@ -89,3 +89,40 @@ the source that I used for this is https://urielwilson.com/securing-your-docker-
 
 then for the parsing I used https://splunkbase.splunk.com/app/833 app and set my sourcetype to auditd
 <img width="1822" alt="image" src="https://github.com/user-attachments/assets/bb636266-dd04-4a22-a0b6-821880bc6c9d" />
+
+
+***
+
+# Privileged Docker Container
+
+## The Attack Simulation 
+
+(these demonstrations of the capabilities were from this great presentation https://www.aparat.com/v/n09upbf?playlist=1594736)
+when you run the container without special privileges there is a lot you can't do.
+
+mounting a directory:
+
+<img height="81" alt="image" src="https://github.com/user-attachments/assets/67ad152a-0a64-4153-bc09-09503c875923" />
+
+limited capabilities:
+
+<img height="120" alt="image" src="https://github.com/user-attachments/assets/716c7d5d-b6fd-4a3f-8f4e-a24ab76afaf6" />
+
+
+but if you use --privileged for all the capabilities then you have way more access **and it overrides AppArmor/SELinux restrictions!**
+
+directory mounting:
+
+<img height="581" alt="image" src="https://github.com/user-attachments/assets/3c995bcc-4fbc-4487-8d2a-b11ea2c3b6a0" />
+
+all the capabilities:
+
+<img height="114" alt="image" src="https://github.com/user-attachments/assets/5a612d4a-540d-4db0-912e-f79090ce9906" />
+
+
+***
+## DSJ Detections
+
+so now that we know how important and unsafe --privileged is we need to monitor it.
+
+1.
