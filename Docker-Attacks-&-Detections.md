@@ -87,7 +87,7 @@ first I added these to my auditd rules specifically for access to docker files.
 ```
 the source that I used for this is https://urielwilson.com/securing-your-docker-environment-with-auditd-a-step-by-step-guide/
 
-then for the parsing I used https://splunkbase.splunk.com/app/833 app and set my sourcetype to auditd
+then for the parsing I used (Splunk Add-on for Unix and Linux)[https://splunkbase.splunk.com/app/833] app and set my sourcetype to auditd
 <img width="1822" alt="image" src="https://github.com/user-attachments/assets/bb636266-dd04-4a22-a0b6-821880bc6c9d" />
 
 
