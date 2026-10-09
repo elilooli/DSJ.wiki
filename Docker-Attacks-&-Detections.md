@@ -156,3 +156,18 @@ index=linux sourcetype=auditd type=EXECVE execve_command="*docker*" execve_comma
 <img alt="image" src="https://github.com/user-attachments/assets/b7a86be8-6325-449e-bdfd-79aff33e8335" />
 
 the down side of this is that you will not capture it in sudo su mode.
+
+2.Privileged Docker Container Creation via Falco
+
+the rule was "Launch Privileged Container" from maturity_incubating
+
+```
+index=falco rule="Launch Privileged Container"  
+| fillnull value="-" 
+| stats min(_time) as firstTime max(_time) as lastTime count by hostname output_fields.container.name output_fields.container.id output_fields.evt.type output_fields.proc.exepath output_fields.proc.cmdline output_fields.user.name rule 
+| `security_content_ctime(firstTime)` 
+| `security_content_ctime(lastTime)`
+```
+<img alt="image" src="https://github.com/user-attachments/assets/20829a62-1560-4d41-9a87-76af7e71dc9d" />
+
+I would add these to a dashboard instead of the usual rules because there are a handful legitimate images that need this but if the admin of the docker can fill and maintain user_privileged_containers macro within the Falco it would be a high confidence case for alerting
