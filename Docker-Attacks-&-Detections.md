@@ -1,5 +1,26 @@
 # SetUp
 it is important to note that the inputs have not been checked (their worth and size and noise), that will happen in the next stages as I go through the detections and tune them. I wanted to get every log possible and play with them in splunk so these may be noisy but in each detection I will mention what log source it came from and then you can choose to add it or not.(although some noisy ones are disabled right now.)
+
+### Auditd
+first I added these to my auditd rules specifically for access to docker files.
+``` -w /usr/bin/docker -p rwxa -k docker
+-w /var/lib/docker -p rwxa -k docker
+-w /etc/docker -p rwxa -k docker
+-w /lib/systemd/system/docker.service -p rwxa -k docker
+-w /lib/systemd/system/docker.socket -p rwxa -k docker
+-w /etc/default/docker -p rwxa -k docker
+-w /etc/docker/daemon.json -p rwxa -k docker
+-w /usr/bin/docker-containerd -p rwxa -k docker
+-w /usr/bin/docker-runc -p rwxa -k docker
+-w /usr/bin/dockerd -p rwxa -k docker
+-w /var/run/docker.sock -p rwxa -k docker
+```
+the source that I used for this is https://urielwilson.com/securing-your-docker-environment-with-auditd-a-step-by-step-guide/
+
+### Falco
+I tried to do this without falco but I was missing so much so i installed falco, in the config file I added it to ouput_file as json into my desired file and then I added it to the UF's input.
+at first some rules like "Launch Privileged Container" was not working so I added falco-sandbox_rules.yaml and falco-incubating_rules.yaml ([experimental/noisy rules from falco itself](https://falco.org/docs/reference/rules/default-rules/)) as well.
+
 ### UF inputs.conf
 ```
 [monitor:///var/log/auth.log]
@@ -69,24 +90,13 @@ sourcetype = docker:container:hostconfig
 disabled = false
 index = docker
 sourcetype = docker:container:log
-```
 
-### Auditd
-first I added these to my auditd rules specifically for access to docker files.
-``` -w /usr/bin/docker -p rwxa -k docker
--w /var/lib/docker -p rwxa -k docker
--w /etc/docker -p rwxa -k docker
--w /lib/systemd/system/docker.service -p rwxa -k docker
--w /lib/systemd/system/docker.socket -p rwxa -k docker
--w /etc/default/docker -p rwxa -k docker
--w /etc/docker/daemon.json -p rwxa -k docker
--w /usr/bin/docker-containerd -p rwxa -k docker
--w /usr/bin/docker-runc -p rwxa -k docker
--w /usr/bin/dockerd -p rwxa -k docker
--w /var/run/docker.sock -p rwxa -k docker
-```
-the source that I used for this is https://urielwilson.com/securing-your-docker-environment-with-auditd-a-step-by-step-guide/
+[monitor:///var/log/falco/events.log]
+index = falco
+sourcetype = falco:json
+disabled = false
 
+```
 then for the parsing I used [Splunk Add-on for Unix and Linux](https://splunkbase.splunk.com/app/833) and set my sourcetype to auditd
 <img width="1822" alt="image" src="https://github.com/user-attachments/assets/bb636266-dd04-4a22-a0b6-821880bc6c9d" />
 
