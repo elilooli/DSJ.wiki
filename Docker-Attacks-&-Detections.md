@@ -21,6 +21,15 @@ the source that I used for this is https://urielwilson.com/securing-your-docker-
 I tried to do this without falco but I was missing so much so i installed falco, in the config file I added it to ouput_file as json into my desired file and then I added it to the UF's input.
 at first some rules like "Launch Privileged Container" was not working so I added falco-sandbox_rules.yaml and falco-incubating_rules.yaml ([experimental/noisy rules from falco itself](https://falco.org/docs/reference/rules/default-rules/)) as well.
 
+```
+rules_files:
+  - /etc/falco/falco_rules.yaml
+  - /etc/falco/falco-incubating_rules.yaml
+  - /etc/falco/falco-sandbox_rules.yaml
+  - /etc/falco/falco_rules.local.yaml
+  - /etc/falco/rules.d
+```
+
 ### UF inputs.conf
 ```
 [monitor:///var/log/auth.log]
